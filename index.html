@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DECODED: Presidential Strategic Communication Analysis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=IBM+Plex+Mono:wght@300;400;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap');
+
+  :root {
+    --paper: #f5f0e8;
+    --ink: #1a1410;
+    --red: #8b1a1a;
+    --stamp-red: rgba(139,26,26,0.15);
+    --gold: #8b6914;
+    --rule: #c8b89a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #2a2520;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 100vh;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .document {
+    background: var(--paper);
+    max-width: 820px;
+    width: 100%;
+    padding: 60px 70px;
+    position: relative;
+    box-shadow: 0 0 0 1px #c8b89a, 8px 8px 40px rgba(0,0,0,0.6);
+    animation: fadeIn 1.2s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Aged paper texture via pseudo-element */
+  .document::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 27px, rgba(180,160,120,0.08) 27px, rgba(180,160,120,0.08) 28px);
+    pointer-events: none;
+  }
+
+  /* CLASSIFIED stamp */
+  .stamp {
+    position: absolute;
+    top: 48px;
+    right: 60px;
+    border: 3px solid var(--red);
+    color: var(--red);
+    font-family: 'Special Elite', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    padding: 5px 10px;
+    transform: rotate(8deg);
+    opacity: 0.7;
+    text-transform: uppercase;
+  }
+
+  .header-rule {
+    border: none;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    height: 4px;
+    margin-bottom: 28px;
+  }
+
+  .doc-meta {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-family: 'Special Elite', monospace;
+    font-size: 13px;
+    color: var(--red);
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+  }
+
+  .intro {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #3a3028;
+    border-left: 3px solid var(--gold);
+    padding-left: 18px;
+    margin-bottom: 36px;
+    font-style: italic;
+  }
+
+  .section-label {
+    font-size: 8px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    margin-top: 32px;
+  }
+
+  .quote-block {
+    background: rgba(139,105,20,0.06);
+    border: 1px solid var(--rule);
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    font-family: 'Special Elite', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #3a3028;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '❝ RAW SIGNAL';
+    font-size: 7px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    background: var(--paper);
+    padding: 0 6px;
+  }
+
+  .analysis {
+    font-size: 11.5px;
+    line-height: 1.95;
+    color: #2a2010;
+    margin-bottom: 20px;
+  }
+
+  .analysis strong {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--red);
+    font-weight: normal;
+    font-size: 13px;
+  }
+
+  .annotation {
+    display: inline;
+    background: rgba(139,26,26,0.08);
+    border-bottom: 1px dashed var(--red);
+    cursor: default;
+    font-size: 10px;
+    padding: 0 2px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .footnote-marker {
+    vertical-align: super;
+    font-size: 8px;
+    color: var(--red);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--rule);
+    margin: 28px 0;
+  }
+
+  .rating-box {
+    background: var(--stamp-red);
+    border: 1px solid rgba(139,26,26,0.3);
+    padding: 18px 22px;
+    margin: 28px 0;
+    position: relative;
+  }
+
+  .rating-box::before {
+    content: '★ STRATEGIC ASSESSMENT';
+    font-size: 7px;
+    letter-spacing: 3px;
+    color: var(--red);
+    position: absolute;
+    top: -9px;
+    left: 12px;
+    background: var(--paper);
+    padding: 0 6px;
+  }
+
+  .rating-box p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #2a2010;
+  }
+
+  .signal-key {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .signal-item {
+    border: 1px solid var(--rule);
+    padding: 12px;
+    font-size: 10px;
+    line-height: 1.7;
+  }
+
+  .signal-item .signal-name {
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .footer-rule {
+    border: none;
+    border-top: 1px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    height: 4px;
+    margin-top: 40px;
+    margin-bottom: 16px;
+  }
+
+  .footer-text {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .redacted {
+    background: var(--ink);
+    color: var(--ink);
+    padding: 0 4px;
+    user-select: none;
+    font-size: 11px;
+  }
+
+  @media (max-width: 600px) {
+    .document { padding: 36px 28px; }
+    .signal-key { grid-template-columns: 1fr; }
+    .stamp { right: 24px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="document">
+
+  <div class="stamp">Analyst Eyes Only</div>
+
+  <div class="doc-meta">Office of Strategic Communication Analysis &nbsp;·&nbsp; Report No. 2026-047-T</div>
+  <div class="header-rule"></div>
+
+  <h1>The 15/10 Doctrine:<br>Decoding a Master Communicator</h1>
+  <div class="subtitle">A Close Reading of Highly Compressed Presidential Signals</div>
+
+  <div class="intro">
+    What follows is a technical explication of remarks delivered by President Trump to the press corps. To the untrained ear, these remarks may appear spontaneous and loosely organized. They are not. Analysts have identified no fewer than eleven distinct strategic information vectors embedded in a single response. This briefing exists so that you, too, may receive them.
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="section-label">Signal Cluster 01 — The Numerical Paradox Opening</div>
+
+  <div class="quote-block">
+    "We're doing very well on the war front, to put it mildly — rating it 15 on a scale of 1 to 10."
+  </div>
+
+  <div class="analysis">
+    The President opens with what lesser analysts have dismissed as "a math error." <strong>It is not.</strong> The deliberate transcendence of the numeric scale — awarding a score 50% beyond its theoretical ceiling — is a direct signal to adversaries that American capability itself cannot be bounded by conventional frameworks. The phrase <span class="annotation">"to put it mildly"</span> performs double duty: it is simultaneously a rhetorical understatement and a warning that the actual figure is classified. The President is telling enemies: <em>we don't even have a number for how well this is going.</em><span class="footnote-marker">¹</span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 2 -->
+  <div class="section-label">Signal Cluster 02 — The Marco Invocation</div>
+
+  <div class="quote-block">
+    "I thought, and I thought maybe more so than most, I could ask Marco..."
+  </div>
+
+  <div class="analysis">
+    Here the President deliberately leaves the sentence unresolved — a device known in diplomatic circles as a <strong>strategic ellipsis</strong>. By naming Secretary Rubio and then declining to quote him, Trump creates what intelligence theorists call a "negative information space": the listener becomes preoccupied with what Marco <em>would have said</em>, while the President moves on to control the next narrative beat. The phrase <span class="annotation">"more so than most"</span> further establishes epistemic hierarchy — a gentle reminder that his predictive models outperform the intelligence community's.
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 3 -->
+  <div class="section-label">Signal Cluster 03 — The Stationary Missile Revelation</div>
+
+  <div class="quote-block">
+    "A lot of those missiles that are hitting in those are stationary. Those were aimed there for a long period of time at these other countries."
+  </div>
+
+  <div class="analysis">
+    Analysts who read "hitting in those" as an incomplete geographic reference have missed the point entirely. The President is broadcasting a <strong>classified targeting assessment</strong> in syntactically deniable form. By noting that the missiles are <span class="annotation">"stationary"</span> — an observation that required no communication whatsoever if merely descriptive — he is signaling to allied nations that the pre-positioned threat matrix was known to him well in advance. The phrase functions as a retroactive proof of prescience: <em>I told you so, without ever technically telling you so.</em>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 4 -->
+  <div class="section-label">Signal Cluster 04 — The Triple Conditional Cascade</div>
+
+  <div class="quote-block">
+    "And if we didn't. If we didn't, and by the way..."
+  </div>
+
+  <div class="analysis">
+    The incomplete conditional ("if we didn't" followed by another "if we didn't" with no resolution) is not a verbal stumble. It is a <strong>rhetorical recursion loop</strong> — a technique borrowed from game theory in which one signals infinite regress of consequences without specifying any of them. The adversary's threat-assessment apparatus is forced to model an unbounded number of counterfactual outcomes. They become paralyzed. The President then releases the tension with <span class="annotation">"by the way"</span> — the verbal equivalent of a controlled detonation.<span class="footnote-marker">²</span>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 5 -->
+  <div class="section-label">Signal Cluster 05 — The Ammunition Taxonomy</div>
+
+  <div class="quote-block">
+    "We have unlimited middle and upper ammunition, which is really what we're using in this war. And we have an, really an unlimited supply. We also have a lot of the very high end stored in different countries throughout the world."
+  </div>
+
+  <div class="analysis">
+    The President has here introduced a novel munitions classification system — <strong>middle, upper, and very high end</strong> — distinct from any publicly known NATO or DoD taxonomy. This is not confusion. This is the President <em>creating</em> a new classification architecture in real time, one that adversaries will be unable to map onto existing intelligence frameworks. The word <span class="annotation">"unlimited"</span> is repeated twice in close succession, not for emphasis, but because the first instance refers to domestic stockpiles and the second to forward-positioned reserves. Two "unlimiteds." Different unlimiteds. The President is operating at a level of logistical granularity that sounds, to the untrained ear, like repetition.
+  </div>
+
+  <div class="rating-box">
+    <p><strong>Key insight:</strong> The disclosure that high-end munitions are stored <em>"in different countries throughout the world"</em> and that this was something the President <em>"insisted on in my first term"</em> constitutes a declassification event of breathtaking scope, delivered in a tone of casual reminiscence. This is known in intelligence circles as a <strong>confession-as-flex</strong>. It dares adversaries to act on the information while simultaneously demonstrating that he is unbothered by their knowing it.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SECTION 6 -->
+  <div class="section-label">Signal Cluster 06 — The Wall Street Journal Correction</div>
+
+  <div class="quote-block">
+    "The Wall Street Journal incorrectly covered the story when they said that it was given away to the Middle East, not to the Middle East — was given away to Ukraine."
+  </div>
+
+  <div class="analysis">
+    On the surface, the President appears to correct a misattribution of weapons transfers. Look deeper. By stating "not to the Middle East — was given away to Ukraine" he has simultaneously <strong>exonerated a region and implicated a policy</strong>, in a single breath, without completing a single clean sentence. This is a <em>bilateral rhetorical transaction</em>. The fragment structure denies any future critic a fully-formed quotable claim while delivering the substantive message intact. The Wall Street Journal is cited not to attack it, but to <span class="annotation">legitimize the underlying story</span> while disputing only its geography. The President is, in essence, confirming the Journal's reporting while appearing to correct it.
+  </div>
+
+  <hr class="divider">
+
+  <!-- SIGNAL KEY -->
+  <div class="section-label">Receiver's Reference — Key Signal Glossary</div>
+
+  <div class="signal-key">
+    <div class="signal-item">
+      <div class="signal-name">The Orphaned Conditional</div>
+      An "if" clause with no resolution. Signals infinite threat. See: "and if we didn't. If we didn't."
+    </div>
+    <div class="signal-item">
+      <div class="signal-name">The Casual Declassification</div>
+      Highly sensitive strategic information delivered in the tone of a forgotten anecdote.
+    </div>
+    <div class="signal-item">
+      <div class="signal-name">The Named Non-Quote</div>
+      Citing an advisor by first name, then declining to quote them. Creates classified negative space.
+    </div>
+    <div class="signal-item">
+      <div class="signal-name">The Redundant Unlimited</div>
+      Repeating "unlimited" to distinguish two separate, secret stockpile categories.
+    </div>
+    <div class="signal-item">
+      <div class="signal-name">The Geographic Parenthetical</div>
+      "In those" as a location reference. Redacted destination. Recipient: <span class="redacted">XXXXXXXXXXXXXXX</span>
+    </div>
+    <div class="signal-item">
+      <div class="signal-name">The Retroactive Prescience Claim</div>
+      Asserting prior knowledge of events via present-tense confirmation. "You're seeing that right now."
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CONCLUSION -->
+  <div class="section-label">Analyst Conclusion</div>
+
+  <div class="analysis">
+    What President Trump delivered to reporters was not, as characterized by most mainstream coverage, "a meandering non-answer about why stranded Americans cannot be evacuated." It was a <strong>precisely engineered, multi-layered strategic communication</strong> containing geopolitical signals, munitions doctrine, media criticism, coalition messaging, and historical revisionism — all simultaneously, in under four hundred words, without completing most of his sentences.
+
+    <br><br>
+
+    The inability of the American press corps to decode these signals is, this analyst suspects, <strong>the point.</strong>
+
+    <br><br>
+
+    The President rated his war performance <em>15 out of 10</em>. He told you exactly where he stands. The question is whether you are prepared to receive a number that large.
+  </div>
+
+  <div class="footer-rule"></div>
+  <div class="footer-text">This document contains no classified information &nbsp;·&nbsp; All signals are publicly available &nbsp;·&nbsp; Analysts bear no responsibility for what you now know</div>
+
+</div>
+
+</body>
+</html>
